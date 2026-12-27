@@ -11,3 +11,11 @@ __pycache__/
 venv/
 node_modules/
 dist/
+
+.env
+*.db
+*.db-*
+*.bak
+node_modules/
+dist/
+__pycache__/
