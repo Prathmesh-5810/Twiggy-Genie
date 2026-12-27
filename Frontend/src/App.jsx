@@ -22,10 +22,10 @@ export default function App() {
 
   useEffect(() => {
     if (token) {
-      // refreshCart()
-      // refreshOrders()
-      // const iv = setInterval(refreshOrders, 5000)
-      // return () => clearInterval(iv)
+      refreshCart()
+      refreshOrders()
+      const iv = setInterval(refreshOrders, 5000)
+      return () => clearInterval(iv)
     }
   }, [token])
 
@@ -107,8 +107,8 @@ export default function App() {
 
   if (!token) {
     return (
-      <div style={{ padding: 40, background: 'red', color: 'white', fontSize: 24 }}>
-        AUTH PAGE - token missing
+      <div className="app auth-mode">
+        <Header dark={dark} setDark={setDark} notifications={0} clearNotifications={() => {}} onLogout={() => {}} loggedIn={false} />
         <Auth onAuth={t => { setToken(t); localStorage.setItem('token', t) }} />
       </div>
     )
